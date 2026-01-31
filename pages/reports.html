@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقارير الأسمدة - مزرعة الأمل</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="main-page">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <img src="../assets/images/am.jpg" alt="مزرعة الأمل" class="user-avatar">
+                <div class="user-info">
+                    <h3>مزرعة الأمل</h3>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="fertilizers.html" class="nav-item">
+                <i class="fas fa-flask"></i>
+                <span>الأسمدة</span>
+            </a>
+            <a href="plot.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>القطع</span>
+            </a>
+            <a href="reports.html" class="nav-item active">
+                <i class="fas fa-file-chart-line"></i>
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <!-- رأس الصفحة -->
+            <div class="page-header">
+                <div>
+                    <h1>تقارير الأسمدة</h1>
+                    <p class="page-description">تقارير شاملة عن استهلاك الأسمدة والمقارنات الشهرية</p>
+                </div>
+            </div>
+            
+            <!-- ملخص الاستهلاك -->
+            <div class="reports-summary">
+                <div class="summary-card current-month">
+                    <h3>استهلاك الشهر الحالي</h3>
+                    <p class="summary-value" id="currentMonthTotal">0 كغ</p>
+                    <p class="summary-subtitle" id="currentMonthLabel">يناير 2026</p>
+                </div>
+                
+                <div class="summary-card previous-month">
+                    <h3>استهلاك الشهر السابق</h3>
+                    <p class="summary-value" id="previousMonthTotal">0 كغ</p>
+                    <p class="summary-subtitle" id="previousMonthLabel">ديسمبر 2025</p>
+                </div>
+                
+                <div class="summary-card comparison">
+                    <h3>المقارنة</h3>
+                    <p class="summary-value" id="comparisonValue">--</p>
+                    <p class="summary-subtitle" id="comparisonText">المقارنة مع الشهر السابق</p>
+                </div>
+            </div>
+            
+            <!-- المخطط البياني -->
+            <div class="reports-section">
+                <h2>مخطط الاستهلاك الشهري</h2>
+                <div class="chart-container">
+                    <canvas id="consumptionChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- جدول الاستهلاك حسب نوع السماد -->
+            <div class="reports-section">
+                <h2>الاستهلاك حسب نوع السماد</h2>
+                <div class="table-responsive">
+                    <table class="reports-table">
+                        <thead>
+                            <tr>
+                                <th>نوع السماد</th>
+                                <th>الشهر الحالي (كغ)</th>
+                                <th>الشهر السابق (كغ)</th>
+                                <th>المقارنة</th>
+                                <th>الإجمالي (كغ)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fertilizerTypesTable">
+                            <!-- سيتم ملء البيانات من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- جدول الاستهلاك حسب المنطقة -->
+            <div class="reports-section">
+                <h2>الاستهلاك حسب المنطقة</h2>
+                <div class="table-responsive">
+                    <table class="reports-table">
+                        <thead>
+                            <tr>
+                                <th>المنطقة/القطعة</th>
+                                <th>الشهر الحالي (كغ)</th>
+                                <th>الشهر السابق (كغ)</th>
+                                <th>المقارنة</th>
+                                <th>الإجمالي (كغ)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plotsTable">
+                            <!-- سيتم ملء البيانات من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- آخر 12 شهر -->
+            <div class="reports-section">
+                <h2>ملخص آخر 12 شهر</h2>
+                <div class="table-responsive">
+                    <table class="reports-table">
+                        <thead>
+                            <tr>
+                                <th>الشهر</th>
+                                <th>إجمالي الاستهلاك (كغ)</th>
+                                <th>عدد السجلات</th>
+                                <th>متوسط السجل (كغ)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="last12MonthsTable">
+                            <!-- سيتم ملء البيانات من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الأسمدة - مزرعة الأمل</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="main-page">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <img src="../assets/images/am.jpg" alt="مزرعة الأمل" class="user-avatar">
+                <div class="user-info">
+                    <h3>مزرعة الأمل</h3>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="fertilizers.html" class="nav-item active">
+                <i class="fas fa-flask"></i>
+                <span>الأسمدة</span>
+            </a>
+            <a href="plot.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>القطع</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <i class="fas fa-file-chart-line"></i>
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <!-- رأس الصفحة -->
+            <div class="page-header">
+                <div>
+                    <h1>إدارة الأسمدة</h1>
+                    <p class="page-description">تتبع وإدارة جداول التسميد</p>
+                </div>
+            </div>
+            
+            <!-- البطاقات العلوية -->
+            <div class="fertilizer-top-cards">
+                <div class="fertilizer-card schedule">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">الموعد القادم</p>
+                        <p class="card-value" id="nextScheduleDate">--</p>
+                        <p class="card-subtext" id="nextScheduleInfo">لا توجد أسمدة مجدولة</p>
+                    </div>
+                </div>
+                
+                <div class="fertilizer-card consumption">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">إجمالي الاستهلاك الشهري</p>
+                        <p class="card-value" id="monthlyConsumption">0 كغ</p>
+                        <p class="card-subtext" id="consumptionDetails">لا توجد بيانات</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الجدول الزمني -->
+            <div class="fertilizer-schedule-section">
+                <h2>الجدول الزمني للتسميد</h2>
+                <div class="schedule-list">
+                    <!-- سيتم ملء الجدول الزمني من JavaScript -->
+                </div>
+                <!-- Pagination للجدول الزمني -->
+                <div class="schedule-pagination" style="display: none; margin-top: var(--spacing-lg); text-align: center;">
+                    <button class="btn-schedule-page" id="prevSchedulePage">&lt; السابق</button>
+                    <span id="schedulePageInfo" style="margin: 0 var(--spacing-lg); font-size: 14px;"></span>
+                    <button class="btn-schedule-page" id="nextSchedulePage">التالي &gt;</button>
+                </div>
+            </div>
+            
+            <!-- جدول السجلات -->
+            <div class="fertilizer-records-section">
+                <div class="records-header">
+                    <div>
+                        <h2>سجل الأسمدة</h2>
+                        <button class="btn-add-record" id="btnAddRecord">
+                            <i class="fas fa-plus"></i> إضافة سجل جديد
+                        </button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchRecords" placeholder="ابحث في السجلات...">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="fertilizer-table">
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>نوع السماد</th>
+                                <th>الكمية (كغ)</th>
+                                <th>القطعة</th>
+                                <th>الحالة</th>
+                                <th>الملاحظات</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fertilizerTableBody">
+                            <!-- سيتم ملء الصفوف من JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="btn-page" disabled>&lt;</button>
+                    <button class="btn-page active">1</button>
+                    <button class="btn-page">2</button>
+                    <button class="btn-page">3</button>
+                    <button class="btn-page">&gt;</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نموذج إضافة/تعديل السجل -->
+    <div class="modal" id="recordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">إضافة سجل جديد</h2>
+                <button class="btn-close" id="btnCloseModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="recordForm">
+                <div class="form-group">
+                    <label for="recordDate">التاريخ</label>
+                    <input type="date" id="recordDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recordFertilizerType">نوع السماد</label>
+                    <input type="text" id="recordFertilizerType" placeholder="أدخل نوع السماد (مثال: يوريا، NPK، إلخ)" required list="fertilizerTypes">
+                    <datalist id="fertilizerTypes">
+                        <option value="يوريا">
+                        <option v alue="نتروجين (نترات)">
+                        <option value="فوسفات">
+                        <option value="بوتاسيوم">
+                        <option value="NPK 20-20-20">
+                        <option value="NPK متوازن">
+                        <option value="فوسفات ثنائي">
+                    </datalist>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recordQuantity">الكمية (كغ)</label>
+                    <input type="number" id="recordQuantity" min="0" step="0.1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recordPlot">القطعة</label>
+                    <select id="recordPlot" required>
+                        <option value="">اختر القطعة</option>
+                        <option value="الأرز">الأرز</option>
+                        <option value="البطاطس">البطاطس</option>
+                        <option value="الذرة">الذرة</option>
+                        <option value="جميع القطع">جميع القطع</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recordStatus">الحالة</label>
+                    <select id="recordStatus" required>
+                        <option value="مطبق">مطبق</option>
+                        <option value="قيد المعالجة">قيد المعالجة</option>
+                        <option value="مجدول">مجدول</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recordNotes">الملاحظات</label>
+                    <textarea id="recordNotes" rows="3" placeholder="أضف ملاحظات إضافية..."></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="btnCancelModal">إلغاء</button>
+                    <button type="submit" class="btn-save">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

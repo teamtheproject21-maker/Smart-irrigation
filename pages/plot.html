@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة القطعة - مزرعة الأمل</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="main-page">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <img src="../assets/images/am.jpg" alt="مزرعة الأمل" class="user-avatar">
+                <div class="user-info">
+                    <h3>مزرعة الأمل</h3>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="fertilizers.html" class="nav-item">
+                <i class="fas fa-flask"></i>
+                <span>الأسمدة</span>
+            </a>
+            <a href="plot.html" class="nav-item active">
+                <i class="fas fa-th-large"></i>
+                <span>القطع</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <i class="fas fa-file-chart-line"></i>
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <!-- اختيار القطعة -->
+            <div class="plot-selector">
+                <label for="plotSelect">اختر القطعة:</label>
+                <select id="plotSelect" onchange="changePlot()">
+                    <option value="rice">الأرز</option>
+                    <option value="potato">البطاطس</option>
+                    <option value="corn">الذرة</option>
+                </select>
+                <button class="btn-add-plot" onclick="toggleAddPlotForm()">
+                    <i class="fas fa-plus"></i> إضافة قطعة جديدة
+                </button>
+                <button class="btn-edit-plot" id="editPlotBtn" onclick="toggleEditPlotForm()">
+                    <i class="fas fa-edit"></i> تعديل
+                </button>
+                <button class="btn-delete-plot" id="deletePlotBtn" onclick="deletePlot()">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
+            </div>
+            
+            <!-- نموذج إضافة قطعة جديدة -->
+            <div id="addPlotForm" class="add-plot-form" style="display: none;">
+                <h3>إضافة قطعة جديدة</h3>
+                <div class="form-group">
+                    <label for="newPlotName">اسم القطعة:</label>
+                    <input type="text" id="newPlotName" placeholder="مثال: الخيار" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPlotHumidity">نسبة الرطوبة الأولية (%):</label>
+                    <input type="number" id="newPlotHumidity" min="0" max="100" value="50" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPlotFertilizer">نوع السماد:</label>
+                    <input type="text" id="newPlotFertilizer" placeholder="مثال: NPK 15-15-15" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPlotIrrigationTimes">عدد مرات الري يومياً:</label>
+                    <input type="number" id="newPlotIrrigationTimes" min="1" value="2" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPlotIrrigationDuration">مدة الري (دقيقة):</label>
+                    <input type="number" id="newPlotIrrigationDuration" min="5" value="30" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPlotHarvestDate">تاريخ الحصاد المتوقع:</label>
+                    <input type="text" id="newPlotHarvestDate" placeholder="مثال: 10 فبراير" required>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-save" onclick="addNewPlot()">
+                        <i class="fas fa-check"></i> حفظ القطعة
+                    </button>
+                    <button class="btn-cancel" onclick="toggleAddPlotForm()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+            
+            <!-- نموذج تعديل القطعة -->
+            <div id="editPlotForm" class="add-plot-form" style="display: none;">
+                <h3>تعديل القطعة</h3>
+                <div class="form-group">
+                    <label for="editPlotName">اسم القطعة:</label>
+                    <input type="text" id="editPlotName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPlotHumidity">نسبة الرطوبة (%):</label>
+                    <input type="number" id="editPlotHumidity" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPlotFertilizer">نوع السماد:</label>
+                    <input type="text" id="editPlotFertilizer" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPlotIrrigationTimes">عدد مرات الري يومياً:</label>
+                    <input type="number" id="editPlotIrrigationTimes" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPlotIrrigationDuration">مدة الري (دقيقة):</label>
+                    <input type="number" id="editPlotIrrigationDuration" min="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPlotHarvestDate">تاريخ الحصاد المتوقع:</label>
+                    <input type="text" id="editPlotHarvestDate" required>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-save" onclick="saveEditedPlot()">
+                        <i class="fas fa-check"></i> حفظ التعديلات
+                    </button>
+                    <button class="btn-cancel" onclick="toggleEditPlotForm()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+            
+            <!-- رأس الصفحة -->
+            <div class="page-header">
+                <div>
+                    <h1 id="plotTitle">القطعة رقم 1 – الأرز</h1>
+                    <div class="plot-status-info">
+                        <span class="status-badge plot-active">
+                            <i class="fas fa-circle-dot"></i> نشطة
+                        </span>
+                        <span class="humidity-info" id="humidityStatus">الرطوبة: 72%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- التحكم بالري -->
+            <div class="irrigation-control-section">
+                <h2>التحكم بالري</h2>
+                <div class="irrigation-grid">
+                    <!-- وضع الري اليدوي -->
+                    <div class="irrigation-mode-card">
+                        <div class="mode-header">
+                            <h3>الوضع اليدوي</h3>
+                            <button class="toggle-mode-btn" id="manualModeToggle" onclick="toggleManualMode(); event.stopPropagation(); return false;">
+                                <i class="fas fa-toggle-on"></i>
+                                <span>تفعيل</span>
+                            </button>
+                        </div>
+                        <p class="mode-description">الوضع اليدوي لتغيير المضخة</p>
+                        <div class="manual-control" id="manualControlDiv">
+                            <button class="pump-btn on" id="pumpOnBtn" onclick="controlPump('on'); event.stopPropagation(); return false;">
+                                <i class="fas fa-power-off"></i>
+                                <span>تشغيل</span>
+                            </button>
+                            <button class="pump-btn off" id="pumpOffBtn" onclick="controlPump('off'); event.stopPropagation(); return false;">
+                                <i class="fas fa-stop"></i>
+                                <span>إيقاف</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- وضع الري التلقائي -->
+                    <div class="irrigation-mode-card">
+                        <div class="mode-header">
+                            <h3>الوضع التلقائي</h3>
+                            <button class="toggle-mode-btn" id="autoModeToggle" onclick="toggleAutoMode(); event.stopPropagation(); return false;">
+                                <i class="fas fa-toggle-on"></i>
+                                <span>تفعيل</span>
+                            </button>
+                        </div>
+                        <p class="mode-description">الوضع التلقائي لتغيير المضخة </p>
+                        <div class="auto-control" id="autoControlDiv">
+                            <div class="auto-status" id="autoStatus">
+                                <i class="fas fa-info-circle"></i>
+                                <span id="autoStatusText">الرطوبة كافية - المضخة متوقفة</span>
+                            </div>
+                            <button class="mode-select-btn" onclick="activateAutoMode(); event.stopPropagation(); return false;">
+                                <i class="fas fa-check-circle"></i>
+                                <span>تفعيل الوضع التلقائي</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- عتبة الرطوبة -->
+                    <div class="humidity-threshold-card">
+                        <h3>عتبة الرطوبة المثالية</h3>
+                        <div class="threshold-control">
+                            <label>الحد الأدنى المطلوب</label>
+                            <div class="slider-container">
+                                <input type="range" id="humidityThreshold" min="30" max="70" value="45" class="slider">
+                                <div class="slider-value">
+                                    <span id="thresholdValue">45</span>%
+                                </div>
+                            </div>
+                            <p class="threshold-info">عند انخفاض الرطوبة عن 45% سيتم تفعيل الري تلقائياً</p>
+                        </div>
+                    </div>
+                    
+                    <!-- مقياس الرطوبة الحالية -->
+                    <div class="current-humidity-card">
+                        <h3>الرطوبة الحالية</h3>
+                        <div class="humidity-gauge">
+                            <div class="gauge-circle">
+                                <span class="gauge-value">58<span class="percent">%</span></span>
+                            </div>
+                            <p class="gauge-status optimal">رطوبة مثالية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- مخطط الرطوبة الأسبوعي -->
+            <div class="chart-section">
+                <h2>مخطط الرطوبة الأسبوعي</h2>
+                <div class="chart-container">
+                    <canvas id="humidityChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- توقعات الحصاد -->
+            <div class="harvest-section">
+                <h2>توقعات الحصاد</h2>
+                <div class="harvest-grid">
+                    <div class="harvest-card">
+                        <div class="harvest-date">
+                            <i class="fas fa-calendar-check"></i>
+                            <p class="label">موعد الحصاد</p>
+                            <p class="date">15 نوفمبر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="harvest-card">
+                        <div class="days-remaining">
+                            <i class="fas fa-hourglass-end"></i>
+                            <p class="label">المتبقي</p>
+                            <p class="days">34 يومًا</p>
+                        </div>
+                    </div>
+                    
+                    <div class="harvest-card">
+                        <div class="growth-progress">
+                            <p class="label">نمو النبات</p>
+                            <div class="progress-bar-large">
+                                <div class="progress-fill" style="width: 68%"></div>
+                            </div>
+                            <p class="percent">68%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- السجلات -->
+            <div class="records-grid">
+                <!-- سجل الأسمدة -->
+                <div class="records-card">
+                    <h3>سجل الأسمدة</h3>
+                    <div class="records-list" id="fertilizerRecordsList">
+                        <!-- سيتم ملء هذا ديناميكياً من JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- سجل الري -->
+                <div class="records-card">
+                    <h3>سجل الري</h3>
+                    <div class="records-list" id="irrigationRecordsList">
+                        <!-- سيتم ملء هذا ديناميكياً من JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- حالة الطقس -->
+            <div class="weather-section">
+                <h2>حالة الطقس</h2>
+                <div class="weather-card">
+                    <div class="weather-main">
+                        <div class="weather-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="weather-info">
+                            <p class="weather-condition">مشمس وصافي</p>
+                            <p class="weather-temp">32°C</p>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <p>سرعة الريح: 12 كم/س</p>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-droplet"></i>
+                            <p>الرطوبة: 45%</p>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-gauge"></i>
+                            <p>الضغط: 1013 مليبار</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../assets/js/script.js"></script>
+    <script>
+        // مخطط الرطوبة الأسبوعي
+        const ctx = document.getElementById('humidityChart').getContext('2d');
+        const humidityChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
+                datasets: [{
+                    label: 'نسبة الرطوبة %',
+                    data: [45, 48, 55, 62, 68, 65, 58],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#4CAF50',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: {
+                                size: 14,
+                                family: "'Cairo', sans-serif"
+                            },
+                            color: '#666'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            font: {
+                                family: "'Cairo', sans-serif"
+                            },
+                            color: '#999'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                family: "'Cairo', sans-serif"
+                            },
+                            color: '#999'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+        
+        // تحديث قيمة عتبة الرطوبة
+        document.getElementById('humidityThreshold').addEventListener('input', function() {
+            document.getElementById('thresholdValue').textContent = this.value;
+        });
+        
+        // تحميل القطعة من URL
+        window.addEventListener('DOMContentLoaded', function() {
+            loadCustomPlots(); // تحميل القطع المخصصة
+            
+            const params = new URLSearchParams(window.location.search);
+            const plot = params.get('plot');
+            
+            if (plot) {
+                document.getElementById('plotSelect').value = plot;
+                changePlot();
+            }
+        });
+    </script>
+</body>
+</html>

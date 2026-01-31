@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - مزرعة الأمل</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="main-page">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <img src="../assets/images/am.jpg" alt="مزرعة الأمل" class="user-avatar">
+                <div class="user-info">
+                    <h3>مزرعة الأمل</h3>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fas fa-chart-pie"></i>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="fertilizers.html" class="nav-item">
+                <i class="fas fa-flask"></i>
+                <span>الأسمدة</span>
+            </a>
+            <a href="plot.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>القطع</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <i class="fas fa-file-chart-line"></i>
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <!-- رأس الصفحة -->
+            <div class="page-header">
+                <div>
+                    <h1>لوحة التحكم الرئيسية</h1>
+                    <p class="page-description">نظرة عامة على حالة المزرعة والري</p>
+                </div>
+                <div class="header-info">
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+            
+            <!-- البطاقات المعلومات السريعة -->
+            <div class="quick-info-cards">
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-cloud-rain"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">آخر هطول</p>
+                        <p class="card-value">منذ يومين</p>
+                        <p class="card-subtext">(أسبوعين متوقع)</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">حالة الطقس</p>
+                        <p class="card-value">صافي</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-label">درجة الحرارة</p>
+                        <p class="card-value">28°C</p>
+                        <p class="card-trend">↑ ارتفاع طفيف</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بطاقات القطع الزراعية -->
+            <div class="plots-section">
+                <h2>القطع الزراعية</h2>
+                <div class="plots-grid">
+                    <!-- قطعة الأرز -->
+                    <a href="plot.html?plot=rice" style="text-decoration: none; color: inherit;">
+                    <div class="plot-card" style="cursor: pointer;">
+                        <div class="plot-header">
+                            <img src="../assets/images/rz.jpg" alt="الأرز" class="crop-image">
+                            <h3>الأرز</h3>
+                        </div>
+                        
+                        <div class="plot-content">
+                            <div class="plot-info">
+                                <div class="info-item">
+                                    <label>نسبة الرطوبة</label>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 72%"></div>
+                                    </div>
+                                    <span class="percent">72%</span>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>عدد مرات الري</label>
+                                    <p class="value">3 مرات يومياً</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>مدة الري</label>
+                                    <p class="value">45 دقيقة</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>نوع السماد</label>
+                                    <p class="value">NPK 20-20-20</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>الحصاد المتوقع</label>
+                                    <p class="value">15 ديسمبر</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="plot-actions">
+                            <div class="pump-status-display">
+                                <div class="status-info">
+                                    <i class="fas fa-faucet-drip"></i>
+                                    <span id="riceStatus">مغلقة</span>
+                                </div>
+                                <button class="btn-control-pump" onclick="window.location.href='plot.html?plot=rice';">
+                                    <i class="fas fa-sliders-h"></i> التحكم في المضخة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                    
+                    <!-- قطعة البطاطس -->
+                    <a href="plot.html?plot=potato" style="text-decoration: none; color: inherit;">
+                    <div class="plot-card" style="cursor: pointer;">
+                        <div class="plot-header">
+                            <img src="../assets/images/bat.jpg" alt="البطاطس" class="crop-image">
+                            <h3>البطاطس</h3>
+                        </div>
+                        
+                        <div class="plot-content">
+                            <div class="plot-info">
+                                <div class="info-item">
+                                    <label>نسبة الرطوبة</label>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 58%"></div>
+                                    </div>
+                                    <span class="percent">58%</span>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>عدد مرات الري</label>
+                                    <p class="value">2 مرة يومياً</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>مدة الري</label>
+                                    <p class="value">35 دقيقة</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>نوع السماد</label>
+                                    <p class="value">يوريا + بوتاسيوم</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>الحصاد المتوقع</label>
+                                    <p class="value">20 نوفمبر</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="plot-actions">
+                            <div class="pump-status-display">
+                                <div class="status-info">
+                                    <i class="fas fa-faucet-drip"></i>
+                                    <span id="potatoStatus">مغلقة</span>
+                                </div>
+                                <button class="btn-control-pump" onclick="window.location.href='plot.html?plot=potato';">
+                                    <i class="fas fa-sliders-h"></i> التحكم في المضخة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                    
+                    <!-- قطعة الذرة -->
+                    <a href="plot.html?plot=corn" style="text-decoration: none; color: inherit;">
+                    <div class="plot-card" style="cursor: pointer;">
+                        <div class="plot-header">
+                            <img src="../assets/images/zoor.jpg" alt="الذرة" class="crop-image">
+                            <h3>الذرة</h3>
+                        </div>
+                        
+                        <div class="plot-content">
+                            <div class="plot-info">
+                                <div class="info-item">
+                                    <label>نسبة الرطوبة</label>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                    <span class="percent">65%</span>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>عدد مرات الري</label>
+                                    <p class="value">2 مرة يومياً</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>مدة الري</label>
+                                    <p class="value">40 دقيقة</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>نوع السماد</label>
+                                    <p class="value">نتروجين عالي</p>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <label>الحصاد المتوقع</label>
+                                    <p class="value">5 ديسمبر</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="plot-actions">
+                            <div class="pump-status-display">
+                                <div class="status-info">
+                                    <i class="fas fa-faucet-drip"></i>
+                                    <span id="cornStatus">مغلقة</span>
+                                </div>
+                                <button class="btn-control-pump" onclick="window.location.href='plot.html?plot=corn';">
+                                    <i class="fas fa-sliders-h"></i> التحكم في المضخة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="../assets/js/script.js"></script>
+    <script>
+        // تحميل البطاقات المخصصة عند فتح dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCustomPlotCardsInDashboard();
+        });
+    </script>
+</body>
+</html>
